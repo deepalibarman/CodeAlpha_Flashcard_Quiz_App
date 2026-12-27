@@ -1,106 +1,148 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Daily Quote Generator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Quiz App</title>
 
 <style>
 body {
-    background: #f3e5f5;
-    font-family: Arial;
-    text-align: center;
-    padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
 }
-
-.box {
-    background: white;
-    padding: 25px;
-    margin-top: 70px;
-    border-radius: 20px;
+.container {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0003;
 }
-
-h1 {
-    color: purple;
+h1 { color: #5b45b5; }
+#question {
+  font-size: 21px;
+  margin: 25px 0;
+  min-height: 55px;
 }
-
-#quote {
-    font-size: 22px;
-    color: #444;
+#answer {
+  font-size: 18px;
+  color: green;
+  margin: 20px 0;
+  min-height: 25px;
 }
-
-#author {
-    color: #888;
-    font-style: italic;
-}
-
 button {
-    background: purple;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 10px;
-    margin: 8px;
+  background: #5b45b5;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  margin: 7px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
 }
+button:hover { background: #392b80; }
 </style>
 </head>
 
 <body>
+<div class="container">
+  <h1>Flashcard Quiz App</h1>
+  <p id="progress"></p>
+  <div id="question"></div>
+  <div id="answer"></div>
 
-<div class="box">
+  <button onclick="showAnswer()">Show Answer</button>
+  <button onclick="nextQuestion()">Next</button>
 
-<h1>Daily Quotes</h1>
-
-<p id="quote">Believe in yourself!</p>
-
-<p id="author">- Unknown</p>
-
-<button onclick="newQuote()">
-New Quote
-</button>
-
-<button onclick="copyQuote()">
-Copy Quote
-</button>
-
+  <h3 id="score">Score: 0</h3>
+  <button onclick="restartQuiz()">Restart Quiz</button>
 </div>
 
 <script>
-
-const quotes = [
-["Believe in yourself!", "Unknown"],
-["Never give up!", "Unknown"],
-["Dream big and work hard.", "Unknown"],
-["Every day is a new beginning.", "Unknown"],
-["Success comes with hard work.", "Unknown"],
-["Keep learning and growing.", "Unknown"]
+const cards = [
+  {
+    question: "What does HTML stand for?",
+    answer: "HyperText Markup Language"
+  },
+  {
+    question: "What does CSS stand for?",
+    answer: "Cascading Style Sheets"
+  },
+  {
+    question: "Which language makes websites interactive?",
+    answer: "JavaScript"
+  },
+  {
+    question: "What does URL stand for?",
+    answer: "Uniform Resource Locator"
+  },
+  {
+    question: "Which tag is used to create a paragraph in HTML?",
+    answer: "<p> tag"
+  }
 ];
 
-function newQuote() {
+let current = 0;
+let score = 0;
+let answered = false;
 
-let random = Math.floor(
-Math.random() * quotes.length
-);
+function loadCard() {
+  document.getElementById("question").textContent =
+    cards[current].question;
 
-document.getElementById("quote").innerText =
-quotes[random][0];
+  document.getElementById("answer").textContent = "";
 
-document.getElementById("author").innerText =
-"- " + quotes[random][1];
+  document.getElementById("progress").textContent =
+    "Question " + (current + 1) + " of " + cards.length;
 
+  document.getElementById("score").textContent =
+    "Score: " + score;
+
+  answered = false;
 }
 
-function copyQuote() {
+function showAnswer() {
+  if (answered) return;
 
-let quote = document.getElementById("quote").innerText;
+  document.getElementById("answer").textContent =
+    cards[current].answer;
 
-navigator.clipboard.writeText(quote)
-.then(() => alert("Quote Copied!"))
-.catch(() => alert("Copy not supported"));
+  score++;
+  answered = true;
 
+  document.getElementById("score").textContent =
+    "Score: " + score;
 }
 
+function nextQuestion() {
+  if (current < cards.length - 1) {
+    current++;
+    loadCard();
+  } else {
+    document.getElementById("question").textContent =
+      "Quiz Completed!";
+
+    document.getElementById("answer").textContent =
+      "Your final score: " + score + " / " + cards.length;
+
+    document.getElementById("progress").textContent =
+      "Congratulations!";
+  }
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  loadCard();
+}
+
+loadCard();
 </script>
-
 </body>
 </html>
-
